@@ -1,172 +1,366 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScamShield | Threat Detection</title>
+    <meta name="description" content="ScamShield Threat Detection Dashboard — analyze suspicious URLs, messages, and emails using rule-based heuristics, threat intelligence, and machine learning.">
+    <title>ScamShield | Threat Detection Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <div class="app-container">
-
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo">
-                <span class="logo-icon">🛡️</span>
-                <h2>ScamShield</h2>
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Primary navigation">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </span>
+                <div>
+                    <span class="brand-name">ScamShield</span>
+                    <span class="brand-sub">Threat Detection</span>
+                </div>
             </div>
 
-            <nav>
-                <a href="#" class="nav-link active">Dashboard</a>
-                <a href="#analysis" class="nav-link">Threat Analysis</a>
-                <a href="#about" class="nav-link">About Project</a>
+            <nav class="sidebar-nav" aria-label="Dashboard sections">
+                <a href="#dashboard" class="nav-link active" aria-current="page">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#analysis" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span>Threat Analyzer</span>
+                </a>
+                <a href="#history" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l4 2"/>
+                    </svg>
+                    <span>Recent Scans</span>
+                </a>
+                <a href="#about" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4"/>
+                        <path d="M12 8h.01"/>
+                    </svg>
+                    <span>About Engine</span>
+                </a>
             </nav>
 
             <div class="sidebar-footer">
-                <span class="status-dot"></span>
-                ScamShield Protection
+                <div class="api-meta">
+                    <span class="status-dot" id="sidebar-status-dot" aria-hidden="true"></span>
+                    <span id="sidebar-status-text">Checking API…</span>
+                </div>
+                <p class="api-endpoint" id="api-base-label">localhost:8080</p>
             </div>
         </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
-
-            <header class="topbar">
+        <!-- Main Workspace -->
+        <main class="main-content" id="main-content">
+            <header class="topbar" id="dashboard">
                 <div>
                     <h1>Threat Analysis Dashboard</h1>
-                    <p>Analyze suspicious URLs, messages and emails.</p>
+                    <p class="topbar-subtitle">Scan suspicious URLs, SMS/chat messages, and emails in one place.</p>
                 </div>
 
-                <div class="system-status">
-                    <span class="status-dot"></span>
-                    System Ready
+                <div class="topbar-actions">
+                    <div class="status-pill status-checking" id="api-status-pill" role="status" aria-live="polite">
+                        <span class="status-dot" id="api-status-dot" aria-hidden="true"></span>
+                        <span id="api-status-text">Checking API…</span>
+                    </div>
+                    <button type="button" class="icon-btn" id="refresh-health-btn" aria-label="Refresh API status" title="Refresh API status">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                            <path d="M16 16h5v5"/>
+                        </svg>
+                    </button>
                 </div>
             </header>
 
-            <!-- Overview Cards -->
-            <section class="overview">
-                <div class="overview-card">
-                    <h3>URL Analysis</h3>
-                    <p>Detect malicious and phishing URLs.</p>
-                </div>
-
-                <div class="overview-card">
-                    <h3>Message Analysis</h3>
-                    <p>Identify suspicious messages and links.</p>
-                </div>
-
-                <div class="overview-card">
-                    <h3>Email Analysis</h3>
-                    <p>Examine suspicious emails and senders.</p>
-                </div>
-            </section>
-
-            <!-- Analysis Section -->
-            <section class="analysis-section" id="analysis">
-
-                <h2>Analyze a Threat</h2>
-                <p class="section-description">
-                    Select the type of content you want to analyze.
-                </p>
-
-                <div class="analysis-tabs">
-                    <button class="tab active" data-type="url">
-                        URL
-                    </button>
-
-                    <button class="tab" data-type="message">
-                        Message
-                    </button>
-
-                    <button class="tab" data-type="email">
-                        Email
-                    </button>
-                </div>
-
-                <!-- URL Input -->
-                <div class="input-area" id="url-input">
-                    <label for="url">Enter URL</label>
-                    <input
-                        type="text"
-                        id="url"
-                        placeholder="https://example.com"
-                    >
-                </div>
-
-                <!-- Message Input -->
-                <div class="input-area hidden" id="message-input">
-                    <label for="message">Enter Message</label>
-                    <textarea
-                        id="message"
-                        placeholder="Paste your suspicious message here..."
-                    ></textarea>
-                </div>
-
-                <!-- Email Input -->
-                <div class="input-area hidden" id="email-input">
-                    <label for="sender">Sender Email</label>
-                    <input
-                        type="text"
-                        id="sender"
-                        placeholder="example@domain.com"
-                    >
-
-                    <label for="subject">Email Subject</label>
-                    <input
-                        type="text"
-                        id="subject"
-                        placeholder="Enter email subject"
-                    >
-
-                    <label for="email-body">Email Body</label>
-                    <textarea
-                        id="email-body"
-                        placeholder="Paste email content here..."
-                    ></textarea>
-                </div>
-
-                <button class="analyze-btn" id="analyze-btn">
-                    Analyze Threat
+            <!-- Quick Scanner Selector Cards -->
+            <section class="overview" aria-label="Scanner modes">
+                <button type="button" class="overview-card active" data-select-type="url">
+                    <span class="overview-icon overview-icon--blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                    </span>
+                    <span class="overview-body">
+                        <span class="overview-title">URL Scanner</span>
+                        <span class="overview-desc">Heuristics, typosquatting, VirusTotal &amp; ML phishing checks.</span>
+                    </span>
                 </button>
 
+                <button type="button" class="overview-card" data-select-type="message">
+                    <span class="overview-icon overview-icon--cyan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    <span class="overview-body">
+                        <span class="overview-title">Message Scanner</span>
+                        <span class="overview-desc">Detect urgency, OTP/credential traps, rewards &amp; embedded links.</span>
+                    </span>
+                </button>
+
+                <button type="button" class="overview-card" data-select-type="email">
+                    <span class="overview-icon overview-icon--indigo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </span>
+                    <span class="overview-body">
+                        <span class="overview-title">Email Scanner</span>
+                        <span class="overview-desc">Inspect sender spoofing, suspicious subjects &amp; body payloads.</span>
+                    </span>
+                </button>
             </section>
 
-            <!-- Results Section -->
-            <section class="results-section">
-                <h2>Analysis Results</h2>
-
-                <div class="result-card">
-                    <div class="result-placeholder">
-                        <span>🔍</span>
-                        <h3>No Analysis Yet</h3>
-                        <p>
-                            Submit a URL, message or email to see
-                            the analysis results here.
-                        </p>
+            <!-- Primary Workspace Grid: Analyzer + Live Results -->
+            <div class="workspace-grid" id="analysis">
+                <!-- Analyzer Panel -->
+                <section class="panel analyzer-panel" aria-labelledby="analyzer-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="analyzer-heading">Analyze a Threat</h2>
+                            <p class="section-description">Choose a content type and submit it to the ScamShield engine.</p>
+                        </div>
                     </div>
+
+                    <div class="analysis-tabs" role="tablist" aria-label="Content type">
+                        <button
+                            type="button"
+                            class="tab active"
+                            role="tab"
+                            id="tab-url"
+                            data-type="url"
+                            aria-selected="true"
+                            aria-controls="panel-url"
+                        >
+                            URL
+                        </button>
+                        <button
+                            type="button"
+                            class="tab"
+                            role="tab"
+                            id="tab-message"
+                            data-type="message"
+                            aria-selected="false"
+                            aria-controls="panel-message"
+                            tabindex="-1"
+                        >
+                            Message
+                        </button>
+                        <button
+                            type="button"
+                            class="tab"
+                            role="tab"
+                            id="tab-email"
+                            data-type="email"
+                            aria-selected="false"
+                            aria-controls="panel-email"
+                            tabindex="-1"
+                        >
+                            Email
+                        </button>
+                    </div>
+
+                    <form id="analyzer-form" novalidate>
+                        <!-- URL Panel -->
+                        <div class="input-panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+                            <div class="field-group">
+                                <label for="url-field">Suspicious URL</label>
+                                <input
+                                    type="url"
+                                    id="url-field"
+                                    name="url"
+                                    placeholder="https://example.com/login"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    aria-describedby="url-hint"
+                                >
+                                <p class="field-hint" id="url-hint">Include the full scheme (e.g., <code>http://</code> or <code>https://</code>) for accurate checks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Message Panel -->
+                        <div class="input-panel hidden" id="panel-message" role="tabpanel" aria-labelledby="tab-message">
+                            <div class="field-group">
+                                <div class="label-row">
+                                    <label for="message-field">Message Content</label>
+                                    <span class="meta-counter" id="message-counter" aria-live="polite">0 chars · 0 URLs</span>
+                                </div>
+                                <textarea
+                                    id="message-field"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Paste the SMS, WhatsApp, or chat message you want to inspect…"
+                                    aria-describedby="message-hint"
+                                ></textarea>
+                                <p class="field-hint" id="message-hint">Embedded links inside the message are automatically extracted and analyzed. Press Ctrl+Enter to scan.</p>
+                            </div>
+                        </div>
+
+                        <!-- Email Panel -->
+                        <div class="input-panel hidden" id="panel-email" role="tabpanel" aria-labelledby="tab-email">
+                            <div class="field-group">
+                                <label for="sender-field">Sender Email Address</label>
+                                <input
+                                    type="email"
+                                    id="sender-field"
+                                    name="sender"
+                                    placeholder="security@paypa1-support.com"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+                            </div>
+                            <div class="field-group">
+                                <label for="subject-field">Email Subject</label>
+                                <input
+                                    type="text"
+                                    id="subject-field"
+                                    name="subject"
+                                    placeholder="Urgent: Account verification required"
+                                    autocomplete="off"
+                                >
+                            </div>
+                            <div class="field-group">
+                                <div class="label-row">
+                                    <label for="email-body-field">Email Body</label>
+                                    <span class="meta-counter" id="email-counter" aria-live="polite">0 chars · 0 URLs</span>
+                                </div>
+                                <textarea
+                                    id="email-body-field"
+                                    name="body"
+                                    rows="5"
+                                    placeholder="Paste the email body content here…"
+                                    aria-describedby="email-hint"
+                                ></textarea>
+                                <p class="field-hint" id="email-hint">Provide at least one field. Press Ctrl+Enter in the body to run analysis.</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Sample Presets -->
+                        <div class="presets-bar">
+                            <span class="presets-label">Try sample:</span>
+                            <div class="presets-list" id="presets-list"></div>
+                        </div>
+
+                        <!-- Inline Error Banner -->
+                        <div class="inline-alert hidden" id="form-error" role="alert">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span id="form-error-text"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="analyze-btn">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                <span id="analyze-btn-text">Analyze URL</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clear-btn">Clear</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Results Panel -->
+                <section class="panel results-panel" aria-labelledby="results-heading" aria-live="polite">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="results-heading">Analysis Results</h2>
+                            <p class="section-description" id="results-subtitle">Risk score, indicators, and recommendations appear here.</p>
+                        </div>
+                        <button type="button" class="btn btn-ghost hidden" id="copy-result-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                            </svg>
+                            <span id="copy-result-text">Copy report</span>
+                        </button>
+                    </div>
+
+                    <div id="result-content" class="result-body">
+                        <div class="empty-state">
+                            <span class="empty-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.3-4.3"/>
+                                </svg>
+                            </span>
+                            <h3>Ready to Scan</h3>
+                            <p>Submit a URL, message, or email — or load one of the sample presets — to view a detailed risk assessment.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Recent Scans History -->
+            <section class="panel history-panel" id="history" aria-labelledby="history-heading">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="history-heading">Recent Scans</h2>
+                        <p class="section-description">Stored locally in your browser. Click any entry to reopen its report.</p>
+                    </div>
+                    <button type="button" class="btn btn-ghost hidden" id="clear-history-btn">Clear history</button>
+                </div>
+
+                <div id="history-list" class="history-list">
+                    <p class="history-empty">No scans yet in this session.</p>
                 </div>
             </section>
 
-            <!-- About -->
-            <section class="about-section" id="about">
-                <h2>About ScamShield</h2>
-                <p>
-                    ScamShield is a cybersecurity project that combines
-                    rule-based detection, VirusTotal threat intelligence
-                    and machine learning to identify potentially
-                    malicious URLs, messages and emails.
+            <!-- About Section -->
+            <section class="panel about-panel" id="about" aria-labelledby="about-heading">
+                <h2 id="about-heading">About ScamShield</h2>
+                <p class="about-copy">
+                    ScamShield combines three detection layers to identify phishing links, scam messages, and spoofed emails:
                 </p>
+                <div class="engine-grid">
+                    <article class="engine-card">
+                        <h3>Rule-Based Heuristics</h3>
+                        <p>Checks URL structure, IP-based hosts, typosquatting, urgency/fear triggers, credential requests, and financial keywords.</p>
+                    </article>
+                    <article class="engine-card">
+                        <h3>Threat Intelligence</h3>
+                        <p>Optional VirusTotal URL reputation checks when <code>VIRUSTOTAL_API_KEY</code> is configured on the Java backend.</p>
+                    </article>
+                    <article class="engine-card">
+                        <h3>Machine Learning</h3>
+                        <p>Connects to the Python Random Forest URL classifier (<code>port 5001</code>) when running alongside <code>ScamShieldAPI</code>.</p>
+                    </article>
+                </div>
             </section>
 
-            <footer>
-                ScamShield Phase 2 | Cybersecurity Project
+            <footer class="footer">
+                <p>ScamShield · Cybersecurity Threat Detection Dashboard</p>
             </footer>
-
         </main>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

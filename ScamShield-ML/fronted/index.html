@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield | Threat Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h2>ScamShield</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#analysis" class="nav-link">Threat Analysis</a>
+                <a href="#about" class="nav-link">About Project</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                ScamShield Protection
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Threat Analysis Dashboard</h1>
+                    <p>Analyze suspicious URLs, messages and emails.</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Ready
+                </div>
+            </header>
+
+            <!-- Overview Cards -->
+            <section class="overview">
+                <div class="overview-card">
+                    <h3>URL Analysis</h3>
+                    <p>Detect malicious and phishing URLs.</p>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Message Analysis</h3>
+                    <p>Identify suspicious messages and links.</p>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Email Analysis</h3>
+                    <p>Examine suspicious emails and senders.</p>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section class="analysis-section" id="analysis">
+
+                <h2>Analyze a Threat</h2>
+                <p class="section-description">
+                    Select the type of content you want to analyze.
+                </p>
+
+                <div class="analysis-tabs">
+                    <button class="tab active" data-type="url">
+                        URL
+                    </button>
+
+                    <button class="tab" data-type="message">
+                        Message
+                    </button>
+
+                    <button class="tab" data-type="email">
+                        Email
+                    </button>
+                </div>
+
+                <!-- URL Input -->
+                <div class="input-area" id="url-input">
+                    <label for="url">Enter URL</label>
+                    <input
+                        type="text"
+                        id="url"
+                        placeholder="https://example.com"
+                    >
+                </div>
+
+                <!-- Message Input -->
+                <div class="input-area hidden" id="message-input">
+                    <label for="message">Enter Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Paste your suspicious message here..."
+                    ></textarea>
+                </div>
+
+                <!-- Email Input -->
+                <div class="input-area hidden" id="email-input">
+                    <label for="sender">Sender Email</label>
+                    <input
+                        type="text"
+                        id="sender"
+                        placeholder="example@domain.com"
+                    >
+
+                    <label for="subject">Email Subject</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Enter email subject"
+                    >
+
+                    <label for="email-body">Email Body</label>
+                    <textarea
+                        id="email-body"
+                        placeholder="Paste email content here..."
+                    ></textarea>
+                </div>
+
+                <button class="analyze-btn" id="analyze-btn">
+                    Analyze Threat
+                </button>
+
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <h2>Analysis Results</h2>
+
+                <div class="result-card">
+                    <div class="result-placeholder">
+                        <span>🔍</span>
+                        <h3>No Analysis Yet</h3>
+                        <p>
+                            Submit a URL, message or email to see
+                            the analysis results here.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section class="about-section" id="about">
+                <h2>About ScamShield</h2>
+                <p>
+                    ScamShield is a cybersecurity project that combines
+                    rule-based detection, VirusTotal threat intelligence
+                    and machine learning to identify potentially
+                    malicious URLs, messages and emails.
+                </p>
+            </section>
+
+            <footer>
+                ScamShield Phase 2 | Cybersecurity Project
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

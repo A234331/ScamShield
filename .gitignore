@@ -1,0 +1,17 @@
+# Java compiled files
+*.class
+out/
+target/
+
+# Environment variables and secrets
+.env
+*.key
+*.pem
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
